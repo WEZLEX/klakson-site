@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Автошкола «Клаксон» в Омске — категории B, C, D, CE, A1 и спецтехника</title>
   <meta name="description" content="Автошкола «Клаксон»: обучение на категории B (МКПП, АКПП), C, D, CE, A1, трактористов и специалистов по спецтехнике. Очно и онлайн. 5 действующих филиалов в Омске и Омском районе. Цены B/C/D/CE — от 2 999 ₽.">
-  <meta name="theme-color" content="#F6F5F1">
+  <meta name="theme-color" content="#F5F5F7">
   <link rel="icon" type="image/jpeg" href="logo.jpg">
 
-  <!-- Шрифты Manrope и IBM Plex Mono + Tailwind CSS -->
+  <!-- Шрифт Onest (чистая кириллица для мобильных и широких экранов) + Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,24 +19,18 @@
       theme: {
         extend: {
           colors: {
-            brand: '#C81E1E',
-            'brand-dark': '#A31616',
-            paper: '#F6F5F1',
-            ink: '#141413',
-            carbon: '#111110',
-            'carbon-panel': '#1A1A18',
-            'carbon-line': '#2C2B28'
+            brand: '#D91E2A',
+            'brand-dark': '#B31520'
           },
           fontFamily: {
-            sans: ['Manrope', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
+            sans: ['Onest', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           }
         }
       }
     };
   </script>
 
-  <!-- Светлая тема по умолчанию; тёмная включается, если пользователь сам выбрал её раньше -->
+  <!-- Светлая тема по умолчанию; тёмная включается, если пользователь выбрал её сам -->
   <script>
     (function () {
       try {
@@ -49,36 +43,50 @@
 
   <style>
     :root {
-      --bg: #F6F5F1;
+      --bg: #F5F5F7;
       --surface: #FFFFFF;
-      --surface-alt: #EFECE5;
-      --line: #DCD9D0;
-      --line-strong: #C5C1B6;
-      --text: #141413;
-      --muted: #5F5C55;
-      --brand: #C81E1E;
-      --brand-hover: #A31616;
-      --brand-ink: #C81E1E;
-      --brand-tint: rgba(200, 30, 30, 0.08);
-      --green: #157347;
+      --surface-soft: #EBEBF0;
+      --line: rgba(29, 29, 31, 0.09);
+      --line-strong: rgba(29, 29, 31, 0.16);
+      --text: #1D1D1F;
+      --muted: #6E6E73;
+      --brand: #D91E2A;
+      --brand-hover: #B81621;
+      --brand-ink: #D91E2A;
+      --brand-soft: rgba(217, 30, 42, 0.09);
+      --green: #12805C;
+      --green-soft: rgba(18, 128, 92, 0.1);
+      --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.12);
+      --card-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.06), 0 28px 56px -24px rgba(0, 0, 0, 0.18);
     }
 
     html.dark {
-      --bg: #111110;
-      --surface: #1A1A18;
-      --surface-alt: #23221F;
-      --line: #2E2D29;
-      --line-strong: #43413B;
-      --text: #F4F3EE;
-      --muted: #9E9B92;
-      --brand: #DC2626;
-      --brand-hover: #B91C1C;
-      --brand-ink: #F25C5C;
-      --brand-tint: rgba(220, 38, 38, 0.14);
+      --bg: #0B0C0E;
+      --surface: #16171B;
+      --surface-soft: #212329;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --text: #F5F5F7;
+      --muted: #9A9AA3;
+      --brand: #E52532;
+      --brand-hover: #C81B27;
+      --brand-ink: #FF5C67;
+      --brand-soft: rgba(229, 37, 50, 0.16);
       --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --card-shadow: 0 2px 14px rgba(0, 0, 0, 0.3), 0 20px 44px -26px rgba(0, 0, 0, 0.7);
+      --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4), 0 28px 60px -24px rgba(0, 0, 0, 0.85);
     }
 
-    html { overflow-x: hidden; color-scheme: light; }
+    /* Автоподстройка масштаба под широкие мониторы (27" 2K/4K) без поломки мобильных и 15" ноутов */
+    html {
+      overflow-x: hidden;
+      color-scheme: light;
+      font-size: 16px;
+    }
+    @media (min-width: 1680px) {
+      html { font-size: clamp(16px, 0.92vw, 19.5px); }
+    }
     html.dark { color-scheme: dark; }
 
     body {
@@ -87,93 +95,79 @@
       overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Manrope', system-ui, sans-serif;
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     body.menu-open, body.lightbox-open { overflow: hidden; }
     img { max-width: 100%; }
     ::selection { background: var(--brand); color: #fff; }
-    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 
-    /* Типографика и технические метки */
-    .mono-label {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
+    /* Резиновый контейнер: убирает пустые поля по бокам на 27" и держит воздух на телефоне */
+    .wrap {
+      width: 100%;
+      max-width: 1720px;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3.4vw, 3.5rem);
     }
 
-    .section-index {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .section-index::before {
-      content: '';
-      width: 18px;
-      height: 2px;
-      background: var(--brand);
-    }
-
-    /* Шапка */
+    /* Шапка — полупрозрачное стекло */
     .site-header {
-      background: rgba(246, 245, 241, 0.92);
+      background: rgba(255, 255, 255, 0.84);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
     }
     html.dark .site-header {
-      background: rgba(17, 17, 16, 0.92);
+      background: rgba(11, 12, 14, 0.84);
     }
     .site-header.is-scrolled {
-      border-bottom-color: var(--line-strong);
+      box-shadow: 0 8px 30px -20px rgba(0, 0, 0, 0.25);
     }
 
-    .logo-box {
+    .logo-capsule {
       display: inline-flex;
       align-items: center;
-      height: 38px;
-      padding: 0 9px;
-      border-radius: 4px;
-      background: #141413;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: #111216;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       flex: 0 0 auto;
     }
-    .logo-box img { display: block; height: 22px; width: auto; }
+    .logo-capsule img { display: block; height: 22px; width: auto; }
     @media (max-width: 399px) {
-      .logo-box { height: 34px; padding: 0 7px; }
-      .logo-box img { height: 19px; }
+      .logo-capsule { height: 36px; padding: 0 10px; border-radius: 10px; }
+      .logo-capsule img { height: 19px; }
     }
 
-    /* Кнопки — строгая геометрия */
+    /* Кнопки-капсулы */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      border-radius: 4px;
+      min-height: 48px;
+      border-radius: 9999px;
       border: 1px solid transparent;
-      padding: 0.85rem 1.35rem;
-      font-size: 0.88rem;
-      font-weight: 700;
+      padding: 0.8rem 1.55rem;
+      font-size: 0.92rem;
+      font-weight: 600;
       line-height: 1.1;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.985); }
+
     .btn-primary {
       background: var(--brand);
       color: #fff;
+      box-shadow: 0 10px 24px -12px rgba(217, 30, 42, 0.65);
     }
     .btn-primary:hover { background: var(--brand-hover); }
 
@@ -181,7 +175,13 @@
       background: var(--text);
       color: var(--bg);
     }
-    .btn-dark:hover { opacity: 0.88; }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .btn-soft:hover { background: var(--line-strong); }
 
     .btn-outline {
       background: transparent;
@@ -193,99 +193,143 @@
       border-color: var(--text);
     }
 
-    .btn-sm {
-      padding: 0.62rem 0.95rem;
-      font-size: 0.78rem;
+    /* Кнопки специально для тёмного первого экрана */
+    .btn-hero-glass {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      backdrop-filter: blur(10px);
+    }
+    .btn-hero-glass:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
-    .icon-btn {
+    .btn-sm {
+      min-height: 40px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.82rem;
+    }
+
+    .icon-circle {
       display: grid;
       place-items: center;
-      width: 2.35rem;
-      height: 2.35rem;
+      width: 40px;
+      height: 40px;
       flex: 0 0 auto;
-      border-radius: 4px;
+      border-radius: 9999px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
-    .icon-btn:hover { border-color: var(--text); }
+    .icon-circle:hover {
+      background: var(--surface-soft);
+      border-color: var(--line-strong);
+    }
 
-    /* Навигация */
-    .nav-tab {
-      position: relative;
+    /* Вкладки в шапке — плавная капсульная навигация */
+    .nav-shell {
       display: inline-flex;
       align-items: center;
-      height: 100%;
-      padding: 0 0.85rem;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1.05rem;
+      border-radius: 9999px;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
       cursor: pointer;
-      transition: color 0.18s ease;
+      transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
     .nav-tab:hover { color: var(--text); }
-    .nav-tab.is-active { color: var(--text); }
-    .nav-tab.is-active::after {
-      content: '';
-      position: absolute;
-      left: 0.85rem;
-      right: 0.85rem;
-      bottom: -1px;
-      height: 2px;
-      background: var(--brand);
+    .nav-tab.is-active {
+      color: var(--text);
+      background: var(--surface);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .tab-panel { display: none; width: 100%; }
-    .tab-panel.is-active { display: block; animation: fadeIn 0.24s ease both; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    .tab-panel.is-active { display: block; animation: fadeUp 0.28s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
     }
 
-    /* Архитектурные блоки и сетки с тонкими линиями */
-    .panel {
+    /* Карточки — плавные радиусы, воздух и глубина без жёстких клеток */
+    .card {
       background: var(--surface);
+      border-radius: 24px;
       border: 1px solid var(--line);
-      border-radius: 4px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .hairline-grid {
-      background: var(--line);
-      border: 1px solid var(--line);
-    }
-    .hairline-cell {
-      background: var(--surface);
-      transition: background-color 0.18s ease;
-    }
-    .hairline-cell-hover:hover {
-      background: var(--bg);
+    .card-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--line-strong);
     }
 
-    /* Знаки категорий — в стиле дорожной таблички */
-    .cat-code {
+    /* Тёмный первый экран — контраст и масштаб */
+    .hero-band {
+      background: #111216;
+      color: #F5F5F7;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-photo-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #1B1D23;
+      box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    @media (min-width: 1024px) {
+      .hero-photo-frame { border-radius: 28px; }
+    }
+
+    /* Круглые метки категорий вместо квадратов */
+    .cat-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 2.75rem;
-      height: 2.25rem;
-      padding: 0 0.55rem;
-      border-radius: 3px;
-      border: 1.5px solid var(--text);
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.92rem;
-      font-weight: 600;
-      line-height: 1;
-      color: var(--text);
-      background: transparent;
-      flex: 0 0 auto;
-    }
-    .cat-code-red {
-      border-color: var(--brand);
+      min-width: 44px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 9999px;
       background: var(--brand);
       color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      flex: 0 0 auto;
+    }
+    .cat-pill-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* Типографика заголовков */
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+      letter-spacing: 0.01em;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
     }
 
     /* Мобильное меню */
@@ -296,7 +340,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
     }
     .mobile-menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
     .menu-backdrop {
@@ -305,7 +349,8 @@
       width: 100%;
       height: 100%;
       border: 0;
-      background: rgba(17, 17, 16, 0.55);
+      background: rgba(11, 12, 14, 0.55);
+      backdrop-filter: blur(6px);
       cursor: pointer;
     }
     .menu-panel {
@@ -314,14 +359,15 @@
       right: 0;
       display: flex;
       flex-direction: column;
-      width: min(88vw, 370px);
+      width: min(88vw, 380px);
       height: 100%;
       overflow-y: auto;
       background: var(--surface);
-      border-left: 1px solid var(--line);
       padding: 1.25rem;
+      border-radius: 24px 0 0 24px;
+      box-shadow: -24px 0 60px rgba(0, 0, 0, 0.25);
       transform: translateX(100%);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .mobile-menu.is-open .menu-panel { transform: translateX(0); }
 
@@ -330,89 +376,98 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 0.95rem 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 1rem;
-      font-weight: 700;
+      padding: 0.9rem 1.1rem;
+      border-radius: 16px;
+      font-size: 0.98rem;
+      font-weight: 600;
       color: var(--text);
       text-align: left;
       cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
-    .mobile-tab.is-active { color: var(--brand-ink); }
+    .mobile-tab:hover { background: var(--bg); }
+    .mobile-tab.is-active {
+      background: var(--brand-soft);
+      color: var(--brand-ink);
+    }
 
-    /* Поля калькулятора */
+    /* Поля калькулятора — мягкие и крупные для пальца */
     .field-label {
       display: block;
-      margin-bottom: 0.4rem;
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--muted);
     }
     .select-field {
       width: 100%;
+      min-height: 50px;
       appearance: none;
       -webkit-appearance: none;
-      border-radius: 4px;
+      border-radius: 14px;
       border: 1px solid var(--line-strong);
       background: var(--bg);
       color: var(--text);
-      padding: 0.78rem 2.5rem 0.78rem 0.9rem;
-      font-size: 0.86rem;
-      font-weight: 600;
+      padding: 0.75rem 2.75rem 0.75rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 500;
       line-height: 1.35;
       cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
     .select-field:hover { border-color: var(--text); }
     .select-field:focus {
       outline: none;
       border-color: var(--brand);
       background: var(--surface);
+      box-shadow: 0 0 0 4px var(--brand-soft);
     }
 
-    /* Автопарк — аккуратный зум фото */
-    .fleet-img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-    .fleet-card:hover .fleet-img { transform: scale(1.03); }
+    /* Автопарк */
+    .fleet-img { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fleet-card:hover .fleet-img { transform: scale(1.04); }
 
     /* Сканы лицензий */
-    .license-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    .license-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
     .license-card {
       display: block;
       width: 100%;
-      padding: 0.65rem;
+      padding: 0.75rem;
       border: 1px solid var(--line);
-      border-radius: 4px;
+      border-radius: 20px;
       background: var(--surface);
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    .license-card:hover { border-color: var(--text); transform: translateY(-2px); }
+    .license-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: var(--card-shadow-hover);
+    }
     .license-thumb {
       position: relative;
       display: block;
       overflow: hidden;
       aspect-ratio: 3 / 4;
+      border-radius: 14px;
       background: var(--bg);
-      border: 1px solid var(--line);
     }
     .license-thumb img { width: 100%; height: 100%; object-fit: contain; }
     .license-zoom {
       position: absolute;
-      right: 0.45rem;
-      bottom: 0.45rem;
+      right: 0.5rem;
+      bottom: 0.5rem;
       display: grid;
       place-items: center;
-      width: 1.9rem;
-      height: 1.9rem;
-      border-radius: 3px;
-      background: #141413;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 9999px;
+      background: rgba(17, 18, 22, 0.88);
       color: #fff;
       opacity: 0;
-      transition: opacity 0.18s ease;
+      transition: opacity 0.2s ease;
     }
     .license-card:hover .license-zoom, .license-card:focus-visible .license-zoom { opacity: 1; }
     @media (max-width: 639px) {
@@ -420,7 +475,7 @@
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        padding-bottom: 0.5rem;
+        padding-bottom: 0.65rem;
       }
       .license-card { flex: 0 0 74%; scroll-snap-align: start; }
       .license-zoom { opacity: 1; }
@@ -435,7 +490,8 @@
       align-items: center;
       justify-content: center;
       padding: 0.75rem;
-      background: rgba(14, 14, 13, 0.94);
+      background: rgba(11, 12, 14, 0.92);
+      backdrop-filter: blur(10px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -448,51 +504,50 @@
       z-index: 1;
       width: 100%;
       max-width: 960px;
-      max-height: 95vh;
+      max-height: 94vh;
       overflow-y: auto;
-      border: 1px solid #2E2D29;
-      border-radius: 4px;
-      background: #161614;
-      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      background: #16171B;
+      padding: 1.1rem;
     }
-    @media (min-width: 640px) { .lightbox { padding: 1.5rem; } .lightbox-panel { padding: 1.25rem; } }
+    @media (min-width: 640px) { .lightbox { padding: 1.5rem; } .lightbox-panel { padding: 1.35rem; } }
 
     /* Уведомление */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 1.25rem;
+      bottom: 1.5rem;
       z-index: 90;
       max-width: min(92vw, 440px);
       transform: translate(-50%, 16px);
       opacity: 0;
       visibility: hidden;
-      border: 1px solid #353430;
-      border-radius: 4px;
-      background: #141413;
-      padding: 0.8rem 1.15rem;
-      color: #F4F3EE;
-      font-size: 0.82rem;
-      font-weight: 600;
+      border-radius: 9999px;
+      background: #1D1D1F;
+      padding: 0.85rem 1.4rem;
+      color: #F5F5F7;
+      font-size: 0.84rem;
+      font-weight: 500;
       text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
       transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
     }
     .toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
-    /* Утилиты ссылок */
-    .text-link {
+    /* Ссылка-действие внутри карточек */
+    .action-link {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brand-ink);
       text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 2px;
-      transition: color 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      transition: gap 0.18s ease, opacity 0.18s ease;
     }
-    .text-link:hover { color: var(--brand-ink); border-color: var(--brand-ink); }
+    .action-link:hover { gap: 0.55rem; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -503,61 +558,61 @@
 </head>
 <body>
 
-  <!-- Спрайт минималистичных иконок -->
+  <!-- Спрайт тонких иконок -->
   <svg aria-hidden="true" class="pointer-events-none absolute h-0 w-0 overflow-hidden" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
-    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
-    <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></symbol>
   </svg>
 
-  <!-- Шапка -->
+  <!-- Шапка сайта -->
   <header id="site-header" class="site-header sticky top-0 z-50">
-    <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10">
-      <div class="flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+    <div class="wrap">
+      <div class="flex h-16 items-center justify-between gap-4 lg:h-[74px]">
         <!-- Логотип -->
         <button type="button" data-tab-target="home" class="flex min-w-0 items-center gap-3 text-left" aria-label="Перейти на главную">
-          <span class="logo-box">
+          <span class="logo-capsule">
             <img src="logo.jpg" alt="Логотип автошколы «Клаксон»" width="725" height="108">
           </span>
           <span class="hidden min-w-0 sm:block">
-            <span class="block truncate text-sm font-extrabold tracking-tight">Автошкола «Клаксон»</span>
-            <span class="block font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">Омск · с 2010 года</span>
+            <span class="block truncate text-[15px] font-bold tracking-tight">Автошкола «Клаксон»</span>
+            <span class="block text-xs text-[var(--muted)]">Омск · с 2010 года</span>
           </span>
         </button>
 
-        <!-- Вкладки на ПК -->
-        <nav class="hidden h-full items-center gap-1 lg:flex" role="tablist" aria-label="Разделы сайта">
+        <!-- Навигация на ПК -->
+        <nav class="nav-shell hidden lg:inline-flex" role="tablist" aria-label="Разделы сайта">
           <button type="button" class="nav-tab tab-link is-active" role="tab" aria-selected="true" aria-controls="tab-home" data-tab-target="home">Главная</button>
           <button type="button" class="nav-tab tab-link" role="tab" aria-selected="false" aria-controls="tab-programs" data-tab-target="programs">Программы и цены</button>
           <button type="button" class="nav-tab tab-link" role="tab" aria-selected="false" aria-controls="tab-fleet" data-tab-target="fleet">Автопарк и автодром</button>
           <button type="button" class="nav-tab tab-link" role="tab" aria-selected="false" aria-controls="tab-branches" data-tab-target="branches">Филиалы и лицензии</button>
         </nav>
 
-        <!-- Правый блок -->
+        <!-- Телефон, тема, мобильное меню -->
         <div class="flex items-center gap-2.5">
-          <a href="tel:+73812636161" class="hidden items-center gap-2 font-mono text-xs font-semibold tracking-tight hover:text-[var(--brand-ink)] xl:inline-flex">
-            <svg class="h-3.5 w-3.5 text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-phone"/></svg>
+          <a href="tel:+73812636161" class="hidden items-center gap-2 rounded-full bg-[var(--bg)] px-4 py-2 text-sm font-semibold transition hover:bg-[var(--surface-soft)] xl:inline-flex">
+            <svg class="h-4 w-4 text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-phone"/></svg>
             <span>(3812) 63-61-61</span>
           </a>
-          <span class="hidden h-4 w-px bg-[var(--line)] xl:block" aria-hidden="true"></span>
-          <button id="theme-toggle" type="button" class="js-theme-toggle icon-btn" aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
-            <svg class="h-4 w-4 dark:hidden" aria-hidden="true"><use href="#i-moon"/></svg>
-            <svg class="hidden h-4 w-4 dark:block" aria-hidden="true"><use href="#i-sun"/></svg>
+          <button id="theme-toggle" type="button" class="js-theme-toggle icon-circle" aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+            <svg class="h-[18px] w-[18px] dark:hidden" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="hidden h-[18px] w-[18px] dark:block" aria-hidden="true"><use href="#i-sun"/></svg>
           </button>
-          <button id="menu-open" type="button" class="icon-btn lg:hidden" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
-            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-menu"/></svg>
+          <button id="menu-open" type="button" class="icon-circle lg:hidden" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+            <svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#i-menu"/></svg>
           </button>
         </div>
       </div>
@@ -568,56 +623,55 @@
   <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
     <button type="button" class="menu-backdrop" data-close-menu aria-label="Закрыть меню" tabindex="-1"></button>
     <aside class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
-      <div class="flex items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
-        <span class="logo-box">
+      <div class="flex items-center justify-between gap-3 pb-4">
+        <span class="logo-capsule">
           <img src="logo.jpg" alt="Логотип автошколы «Клаксон»" width="725" height="108">
         </span>
-        <button id="menu-close" type="button" class="icon-btn" aria-label="Закрыть меню">
-          <svg class="h-4 w-4" aria-hidden="true"><use href="#i-x"/></svg>
+        <button id="menu-close" type="button" class="icon-circle" aria-label="Закрыть меню">
+          <svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#i-x"/></svg>
         </button>
       </div>
 
       <h2 id="mobile-menu-title" class="sr-only">Меню сайта</h2>
-      <p class="mono-label mt-6">Разделы</p>
 
-      <nav class="mt-2" role="tablist" aria-label="Разделы сайта">
+      <nav class="mt-3 space-y-1.5" role="tablist" aria-label="Разделы сайта">
         <button type="button" class="mobile-tab tab-link is-active" role="tab" aria-selected="true" aria-controls="tab-home" data-tab-target="home">
-          <span>Главная</span><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <span>Главная</span><svg class="h-4 w-4 opacity-60" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>
         <button type="button" class="mobile-tab tab-link" role="tab" aria-selected="false" aria-controls="tab-programs" data-tab-target="programs">
-          <span>Программы и цены</span><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <span>Программы и цены</span><svg class="h-4 w-4 opacity-60" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>
         <button type="button" class="mobile-tab tab-link" role="tab" aria-selected="false" aria-controls="tab-fleet" data-tab-target="fleet">
-          <span>Автопарк и автодром</span><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <span>Автопарк и автодром</span><svg class="h-4 w-4 opacity-60" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>
         <button type="button" class="mobile-tab tab-link" role="tab" aria-selected="false" aria-controls="tab-branches" data-tab-target="branches">
-          <span>Филиалы и лицензии</span><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          <span>Филиалы и лицензии</span><svg class="h-4 w-4 opacity-60" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>
       </nav>
 
-      <div class="mt-6 border-b border-[var(--line)] pb-6">
-        <p class="mono-label">Связь</p>
-        <div class="mt-3 space-y-2.5">
-          <a href="tel:+73812636161" class="block font-mono text-base font-semibold hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
-          <a href="tel:+79045897629" class="block font-mono text-base font-semibold hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
+      <div class="mt-6 rounded-2xl bg-[var(--bg)] p-4">
+        <p class="text-xs font-medium text-[var(--muted)]">Связаться с автошколой</p>
+        <div class="mt-3 space-y-2">
+          <a href="tel:+73812636161" class="block text-base font-bold hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
+          <a href="tel:+79045897629" class="block text-base font-bold hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
         </div>
         <div class="mt-4 grid grid-cols-3 gap-2">
-          <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B5%20%C2%AB%D0%9A%D0%BB%D0%B0%D0%BA%D1%81%D0%BE%D0%BD%C2%BB." target="_blank" rel="noopener" class="btn btn-outline btn-sm px-2 text-xs">WhatsApp</a>
-          <a href="https://t.me/+79045897629" target="_blank" rel="noopener" class="btn btn-outline btn-sm px-2 text-xs">Telegram</a>
-          <a href="viber://chat?number=%2B79045897629" class="btn btn-outline btn-sm px-2 text-xs">Viber</a>
+          <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B5%20%C2%AB%D0%9A%D0%BB%D0%B0%D0%BA%D1%81%D0%BE%D0%BD%C2%BB." target="_blank" rel="noopener" class="flex items-center justify-center rounded-full bg-[var(--surface)] py-2.5 text-xs font-semibold">WhatsApp</a>
+          <a href="https://t.me/+79045897629" target="_blank" rel="noopener" class="flex items-center justify-center rounded-full bg-[var(--surface)] py-2.5 text-xs font-semibold">Telegram</a>
+          <a href="viber://chat?number=%2B79045897629" class="flex items-center justify-center rounded-full bg-[var(--surface)] py-2.5 text-xs font-semibold">Viber</a>
         </div>
       </div>
 
-      <button type="button" class="js-theme-toggle mt-5 flex w-full items-center justify-between border border-[var(--line)] bg-[var(--bg)] px-3.5 py-3 text-sm font-bold">
+      <button type="button" class="js-theme-toggle mt-4 flex w-full items-center justify-between rounded-2xl bg-[var(--bg)] px-4 py-3.5 text-sm font-semibold">
         <span class="flex items-center gap-2.5">
           <svg class="h-4 w-4 dark:hidden" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="hidden h-4 w-4 dark:block" aria-hidden="true"><use href="#i-sun"/></svg>
           <span class="js-theme-label">Тёмная тема</span>
         </span>
-        <span class="mono-label text-[10px]">Сменить</span>
+        <span class="text-xs text-[var(--muted)]">Сменить</span>
       </button>
 
-      <p class="mt-auto pt-6 font-mono text-[11px] text-[var(--muted)]">© 2026 Автошкола «Клаксон»</p>
+      <p class="mt-auto pt-6 text-xs text-[var(--muted)]">© 2026 Автошкола «Клаксон»</p>
     </aside>
   </div>
 
@@ -627,112 +681,100 @@
     <!-- ==================== ВКЛАДКА 1: ГЛАВНАЯ ==================== -->
     <section id="tab-home" class="tab-panel is-active" data-tab-panel="home" role="tabpanel" aria-label="Главная" aria-hidden="false">
 
-      <!-- Первый экран — чистая редакционная сетка -->
-      <section class="border-b border-[var(--line)]">
-        <div class="mx-auto w-full max-w-[1380px] px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
-          <div class="grid items-start gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+      <!-- Первый экран на всю ширину с высоким контрастом и большим фото машины -->
+      <section class="hero-band">
+        <div class="wrap py-10 sm:py-14 lg:py-20">
+          <div class="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+            <!-- Текстовая часть -->
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">
-                <span class="text-[var(--brand-ink)] font-semibold">5 действующих филиалов</span>
-                <span>/</span>
-                <span>Омск и Омский район</span>
-                <span>/</span>
-                <span>Лицензия № 23-П</span>
-              </div>
-
-              <h1 class="mt-6 text-[2.25rem] font-extrabold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.75rem]">
-                Обучение на права<br>
-                <span class="text-[var(--brand-ink)]">B, C, D, CE</span> и спецтехнику
-              </h1>
-
-              <div class="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-y border-[var(--line)] py-4">
-                <span class="font-mono text-2xl font-semibold tracking-tight text-[var(--brand-ink)] sm:text-3xl">от 2 999 ₽</span>
-                <span class="text-sm font-medium text-[var(--muted)]">Очно в классах или дистанционно (онлайн)</span>
-              </div>
-
-              <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
-                Готовим водителей легковых и грузовых автомобилей, автобусов с 2010 года, а также обучаем трактористов, машинистов спецтехники и водителей категории A1.
+              <p class="text-sm font-medium text-neutral-400">
+                <span class="text-red-400 font-semibold">5 филиалов</span> в Омске и Омском районе · с 2010 года
               </p>
 
-              <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <h1 class="mt-4 text-[2.15rem] font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.6rem]">
+                Права категорий<br>
+                <span class="text-red-500">B, C, D, CE</span> и спецтехника
+              </h1>
+
+              <p class="mt-5 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">
+                Очное и дистанционное (онлайн) обучение с практикой на собственной технике и большом автодроме. Готовим водителей, трактористов и машинистов спецтехники.
+              </p>
+
+              <!-- Цена и кнопки -->
+              <div class="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="text-3xl font-bold tracking-tight text-white sm:text-4xl">от 2 999 ₽</span>
+                <span class="text-sm text-neutral-400">на категории B, C, D и CE</span>
+              </div>
+
+              <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button type="button" data-tab-target="programs" class="btn btn-primary w-full sm:w-auto">
                   Подобрать программу
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                 </button>
-                <button type="button" data-tab-target="programs" class="btn btn-outline w-full sm:w-auto">Смотреть цены</button>
-                <a href="tel:+79045897629" class="btn btn-outline w-full sm:w-auto">
+                <a href="tel:+79045897629" class="btn btn-hero-glass w-full sm:w-auto">
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-phone"/></svg>
                   Закажи звонок!
                 </a>
               </div>
-            </div>
 
-            <!-- Чистая карточка фото без перекрытий и градиентной грязи -->
-            <figure class="panel overflow-hidden">
-              <div class="aspect-[16/10] w-full overflow-hidden bg-[var(--surface-alt)]">
-                <img src="photos/car-hyundai.png" alt="Учебный автомобиль автошколы «Клаксон»" class="h-full w-full object-cover" width="627" height="405">
+              <!-- Ключевые факты строкой без лишнего шума -->
+              <div class="mt-9 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+                <div>
+                  <p class="text-xl font-bold text-white sm:text-2xl">16 лет</p>
+                  <p class="mt-0.5 text-xs text-neutral-400">готовим с 2010 года</p>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-white sm:text-2xl">№ 23-П</p>
+                  <p class="mt-0.5 text-xs text-neutral-400">бессрочная лицензия</p>
+                </div>
+                <div>
+                  <p class="text-xl font-bold text-white sm:text-2xl">МКПП / АКПП</p>
+                  <p class="mt-0.5 text-xs text-neutral-400">и свой автодром</p>
+                </div>
               </div>
-              <figcaption class="grid grid-cols-2 divide-x divide-[var(--line)] border-t border-[var(--line)] bg-[var(--surface)] text-xs sm:grid-cols-3">
-                <div class="p-3.5 sm:p-4">
-                  <span class="mono-label block text-[10px]">Категория B</span>
-                  <span class="mt-1 block font-bold">МКПП и АКПП</span>
-                </div>
-                <div class="p-3.5 sm:p-4">
-                  <span class="mono-label block text-[10px]">Практика</span>
-                  <span class="mt-1 block font-bold">Свой автодром</span>
-                </div>
-                <div class="col-span-2 border-t border-[var(--line)] p-3.5 sm:col-span-1 sm:border-t-0 sm:p-4">
-                  <span class="mono-label block text-[10px]">Прайс B/C/D/CE</span>
-                  <span class="mt-1 block font-mono font-semibold text-[var(--brand-ink)]">от 2 999 ₽</span>
-                </div>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
+            </div>
 
-      <!-- Полоса цифр в архитектурной сетке -->
-      <section class="border-b border-[var(--line)] bg-[var(--surface)]">
-        <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          <div class="grid grid-cols-2 divide-x divide-y divide-[var(--line)] border-x border-[var(--line)] lg:grid-cols-4 lg:divide-y-0">
-            <div class="p-5 sm:p-7">
-              <p class="font-mono text-3xl font-semibold tracking-tight sm:text-4xl">2010</p>
-              <p class="mt-2 text-xs leading-snug text-[var(--muted)]">год начала подготовки водителей</p>
-            </div>
-            <div class="p-5 sm:p-7">
-              <p class="font-mono text-3xl font-semibold tracking-tight sm:text-4xl">05</p>
-              <p class="mt-2 text-xs leading-snug text-[var(--muted)]">действующих филиалов в Омске и районе</p>
-            </div>
-            <div class="p-5 sm:p-7">
-              <p class="font-mono text-2xl font-semibold tracking-tight text-[var(--brand-ink)] sm:text-3xl">B/C/D/CE</p>
-              <p class="mt-2 text-xs leading-snug text-[var(--muted)]">плюс A1, трактористы и спецтехника</p>
-            </div>
-            <div class="p-5 sm:p-7">
-              <p class="font-mono text-3xl font-semibold tracking-tight sm:text-4xl">01</p>
-              <p class="mt-2 text-xs leading-snug text-[var(--muted)]">собственный большой автодром</p>
+            <!-- Большое чистое фото автомобиля -->
+            <div class="min-w-0">
+              <div class="hero-photo-frame">
+                <div class="aspect-[16/10.5] w-full overflow-hidden">
+                  <img src="photos/car-hyundai.png" alt="Учебный автомобиль автошколы «Клаксон»" class="h-full w-full object-cover" width="627" height="405">
+                </div>
+              </div>
+              <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-neutral-400">
+                <span>Учебный автомобиль категории B · МКПП и АКПП</span>
+                <button type="button" data-tab-target="fleet" class="inline-flex items-center gap-1 font-semibold text-white transition hover:text-red-400">
+                  Смотреть весь автопарк
+                  <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Офферы и акции -->
-      <section class="py-12 lg:py-16">
-        <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10">
+      <!-- Акции и предложения -->
+      <section class="py-12 sm:py-16 lg:py-20">
+        <div class="wrap">
           <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <span class="section-index">01 — Предложения</span>
-              <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">Акции и условия записи</h2>
+              <span class="eyebrow">Предложения автошколы</span>
+              <h2 class="section-title mt-2">Акции и быстрый старт</h2>
             </div>
-            <p class="max-w-md text-sm text-[var(--muted)]">Действующие предложения автошколы. Подробные условия и запись — у менеджера.</p>
+            <p class="max-w-md text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+              Действующие предложения «Клаксона». Подробные условия и расписание групп — у менеджера.
+            </p>
           </div>
 
-          <div class="hairline-grid mt-8 grid gap-px md:grid-cols-3">
+          <div class="mt-8 grid gap-5 md:grid-cols-3 lg:gap-6">
             <!-- Главный оффер -->
-            <article class="flex h-full flex-col bg-[#141413] p-6 text-[#F6F5F1] sm:p-8 dark:bg-[#1E1D1A]">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-red-400">Основной тариф</span>
-              <h3 class="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl">Категории B / C / D / CE</h3>
-              <p class="mt-3 font-mono text-3xl font-semibold text-white">от 2 999 ₽</p>
-              <p class="mt-3 text-sm leading-relaxed text-neutral-300">Теория очно в любом из 5 филиалов или дистанционно (онлайн), практика на учебной технике.</p>
+            <article class="flex h-full flex-col rounded-[28px] bg-[#141519] p-7 text-white shadow-xl sm:p-8">
+              <span class="text-xs font-semibold text-red-400">Основное предложение</span>
+              <h3 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Категории B, C, D, CE</h3>
+              <p class="mt-3 text-3xl font-bold text-white sm:text-4xl">от 2 999 ₽</p>
+              <p class="mt-3 text-sm leading-relaxed text-neutral-300">
+                Теория очно в любом из 5 филиалов или дистанционно (онлайн). Практика на учебной технике и своём автодроме.
+              </p>
               <div class="mt-auto pt-8">
                 <button type="button" data-tab-target="programs" class="btn btn-primary w-full sm:w-auto">
                   Подобрать программу
@@ -742,27 +784,28 @@
             </article>
 
             <!-- Получить скидку -->
-            <article class="hairline-cell flex h-full flex-col p-6 sm:p-8">
-              <div class="flex items-center justify-between">
-                <span class="mono-label">Акция</span>
-                <span class="font-mono text-xs font-semibold text-[var(--brand-ink)]">WhatsApp</span>
-              </div>
-              <h3 class="mt-5 text-xl font-extrabold tracking-tight sm:text-2xl">Получить скидку</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[var(--muted)]">Напишите менеджеру в WhatsApp — расскажем про актуальные условия скидки и подберём ближайшую группу.</p>
+            <article class="card card-interactive flex h-full flex-col p-7 sm:p-8">
+              <span class="eyebrow">Акция</span>
+              <h3 class="mt-4 text-2xl font-bold tracking-tight">Получить скидку</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
+                Напишите в WhatsApp — менеджер расскажет об актуальных условиях скидки и подберёт удобную группу.
+              </p>
               <div class="mt-auto pt-8">
-                <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%D1%85%20%D1%81%D0%BA%D0%B8%D0%B4%D0%BA%D0%B8%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B5%20%C2%AB%D0%9A%D0%BB%D0%B0%D0%BA%D1%81%D0%BE%D0%BD%C2%BB." target="_blank" rel="noopener" class="btn btn-outline w-full sm:w-auto">
-                  Узнать условия
+                <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%D1%85%20%D1%81%D0%BA%D0%B8%D0%B4%D0%BA%D0%B8%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B5%20%C2%AB%D0%9A%D0%BB%D0%B0%D0%BA%D1%81%D0%BE%D0%BD%C2%BB." target="_blank" rel="noopener" class="btn btn-soft w-full sm:w-auto">
+                  Написать в WhatsApp
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
                 </a>
               </div>
             </article>
 
             <!-- Обратный звонок -->
-            <article class="hairline-cell flex h-full flex-col p-6 sm:p-8">
-              <span class="mono-label">Консультация</span>
-              <h3 class="mt-5 text-xl font-extrabold tracking-tight sm:text-2xl">Закажи звонок!</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[var(--muted)]">Позвоните в справочную или на мобильный — ответим на вопросы по документам, срокам и расписанию.</p>
-              <div class="mt-5 space-y-1.5 font-mono text-sm font-semibold">
+            <article class="card card-interactive flex h-full flex-col p-7 sm:p-8">
+              <span class="text-xs font-semibold text-[var(--muted)]">Консультация</span>
+              <h3 class="mt-4 text-2xl font-bold tracking-tight">Закажи звонок!</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
+                Позвоните в справочную или на мобильный — ответим на вопросы и подскажем, с каких документов начать.
+              </p>
+              <div class="mt-5 space-y-1.5 text-base font-bold">
                 <a href="tel:+73812636161" class="block hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
                 <a href="tel:+79045897629" class="block hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
               </div>
@@ -774,86 +817,93 @@
         </div>
       </section>
 
-      <!-- Преимущества — без квадратных иконок, чистая типографика -->
-      <section class="border-y border-[var(--line)] bg-[var(--surface)] py-12 lg:py-16">
-        <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10">
+      <!-- Почему мы — чистая типографика и воздух без квадратных иконок -->
+      <section class="py-12 sm:py-16">
+        <div class="wrap">
           <div class="max-w-2xl">
-            <span class="section-index">02 — Почему «Клаксон»</span>
-            <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">На чём строится обучение</h2>
+            <span class="eyebrow">Опыт и база</span>
+            <h2 class="section-title mt-2">Почему выбирают «Клаксон»</h2>
           </div>
 
-          <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <article class="border-t-2 border-[var(--text)] pt-5">
-              <span class="font-mono text-xs font-semibold text-[var(--brand-ink)]">01</span>
-              <h3 class="mt-3 text-lg font-extrabold">Опыт с 2010 года</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">Многолетний успешный опыт подготовки водителей. За это время автошколу окончили тысячи выпускников.</p>
+          <div class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 lg:gap-6">
+            <article class="card p-6 sm:p-7">
+              <p class="text-3xl font-bold tracking-tight text-[var(--brand-ink)]">2010</p>
+              <h3 class="mt-4 text-lg font-bold">Многолетний опыт</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Успешно готовим водителей больше 15 лет. Тысячи выпускников сдали экзамены и уверенно ездят за рулём.</p>
             </article>
-            <article class="border-t-2 border-[var(--line-strong)] pt-5">
-              <span class="font-mono text-xs font-semibold text-[var(--brand-ink)]">02</span>
-              <h3 class="mt-3 text-lg font-extrabold">Официальные лицензии</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">Лицензия № 23-П от 28.06.2018 выдана бессрочно. Все сканы документов открыты прямо на сайте.</p>
+            <article class="card p-6 sm:p-7">
+              <p class="text-3xl font-bold tracking-tight text-[var(--brand-ink)]">№ 23-П</p>
+              <h3 class="mt-4 text-lg font-bold">Официальные лицензии</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Бессрочная лицензия от 28.06.2018. Все оригиналы документов и реквизиты открыты в разделе филиалов.</p>
             </article>
-            <article class="border-t-2 border-[var(--line-strong)] pt-5">
-              <span class="font-mono text-xs font-semibold text-[var(--brand-ink)]">03</span>
-              <h3 class="mt-3 text-lg font-extrabold">Автопарк и автодром</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">Надёжная учебная техника по всем категориям и собственный большой автодром для отработки манёвров.</p>
+            <article class="card p-6 sm:p-7">
+              <p class="text-3xl font-bold tracking-tight text-[var(--brand-ink)]">5 мест</p>
+              <h3 class="mt-4 text-lg font-bold">Филиалы и автодром</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">5 действующих филиалов в Омске и Омском районе, надёжная техника и собственный большой автодром.</p>
             </article>
-            <article class="border-t-2 border-[var(--line-strong)] pt-5">
-              <span class="font-mono text-xs font-semibold text-[var(--brand-ink)]">04</span>
-              <h3 class="mt-3 text-lg font-extrabold">Сильные инструкторы</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">Преподаватели и инструкторы с большим стажем, современные методики и индивидуальный подход к курсанту.</p>
+            <article class="card p-6 sm:p-7">
+              <p class="text-3xl font-bold tracking-tight text-[var(--brand-ink)]">1 на 1</p>
+              <h3 class="mt-4 text-lg font-bold">Сильные инструкторы</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Опытные преподаватели, современные методики, спокойная атмосфера и индивидуальный подход к курсанту.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- История + быстрая навигация по разделам -->
-      <section class="py-12 lg:py-16">
-        <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          <div class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-            <div>
-              <span class="section-index">03 — О школе</span>
-              <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">История автошколы «Клаксон»</h2>
-              <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-[var(--muted)]">
-                <p>Мы готовим будущих водителей на категории B, C, D, CE начиная с 2010 года. За весь период существования автошколы наши ученики успешно сдают экзамены и получают водительское удостоверение.</p>
-                <p>У автошколы есть все необходимые лицензии, опытный преподавательский состав, надёжный автопарк и собственный большой автодром.</p>
+      <!-- История автошколы + быстрые переходы -->
+      <section class="py-12 sm:py-16 lg:py-20">
+        <div class="wrap">
+          <div class="grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
+            <article class="card flex flex-col p-7 sm:p-10">
+              <span class="eyebrow">О школе</span>
+              <h2 class="section-title mt-2">История автошколы «Клаксон»</h2>
+              <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
+                <p>Мы готовим будущих водителей на категории B, C, D, CE начиная с 2010 года. За весь период существования автошколы «Клаксон» наши ученики успешно сдают экзамены и становятся обладателями водительского удостоверения.</p>
+                <p>Автошкола имеет все необходимые лицензии, сотрудники обладают многолетним опытом, есть надёжный автопарк и собственный большой автодром.</p>
               </div>
-              <blockquote class="mt-6 border-l-2 border-[var(--brand)] pl-5 text-base font-semibold leading-relaxed">
+              <blockquote class="mt-6 rounded-2xl bg-[var(--bg)] p-5 text-[15px] font-medium leading-relaxed sm:text-base">
                 «Мы поможем сесть за руль вашего автомобиля, вспомнить всё, что вы умеете, и не бояться дороги. Приходи к нам!»
               </blockquote>
-              <div class="mt-7">
+              <div class="mt-auto pt-7">
                 <button type="button" data-tab-target="programs" class="btn btn-primary w-full sm:w-auto">
                   Оформить обучение
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                 </button>
               </div>
-            </div>
+            </article>
 
-            <!-- Индекс разделов без лишних коробок -->
-            <div class="border-t border-[var(--line)]">
-              <button type="button" data-tab-target="programs" class="group flex w-full items-center justify-between gap-4 border-b border-[var(--line)] py-6 text-left transition hover:pl-2">
+            <div class="grid gap-4">
+              <button type="button" data-tab-target="programs" class="card card-interactive group flex items-center justify-between gap-4 p-6 text-left sm:p-7">
                 <div>
-                  <span class="mono-label">Раздел 01</span>
-                  <span class="mt-1 block text-xl font-extrabold group-hover:text-[var(--brand-ink)]">Программы и цены</span>
-                  <span class="mt-1 block text-sm text-[var(--muted)]">B, C, D, CE, A1, трактористы, спецтехника и расчёт заявки</span>
+                  <span class="text-xs font-semibold text-[var(--brand-ink)]">Обучение и прайс</span>
+                  <span class="mt-1 block text-xl font-bold">Программы и цены</span>
+                  <span class="mt-1.5 block text-sm text-[var(--muted)]">B, C, D, CE, A1, трактористы, спецтехника и расчёт заявки</span>
                 </div>
-                <svg class="h-5 w-5 shrink-0 text-[var(--muted)] transition group-hover:translate-x-1 group-hover:text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--bg)] transition group-hover:bg-[var(--brand)] group-hover:text-white">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </span>
               </button>
-              <button type="button" data-tab-target="fleet" class="group flex w-full items-center justify-between gap-4 border-b border-[var(--line)] py-6 text-left transition hover:pl-2">
+
+              <button type="button" data-tab-target="fleet" class="card card-interactive group flex items-center justify-between gap-4 p-6 text-left sm:p-7">
                 <div>
-                  <span class="mono-label">Раздел 02</span>
-                  <span class="mt-1 block text-xl font-extrabold group-hover:text-[var(--brand-ink)]">Автопарк и автодром</span>
-                  <span class="mt-1 block text-sm text-[var(--muted)]">Легковые, грузовые, автобус, квадроцикл и своя площадка</span>
+                  <span class="text-xs font-semibold text-[var(--brand-ink)]">Практика</span>
+                  <span class="mt-1 block text-xl font-bold">Автопарк и автодром</span>
+                  <span class="mt-1.5 block text-sm text-[var(--muted)]">Легковые, грузовые, автобус, квадроцикл и собственная площадка</span>
                 </div>
-                <svg class="h-5 w-5 shrink-0 text-[var(--muted)] transition group-hover:translate-x-1 group-hover:text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--bg)] transition group-hover:bg-[var(--brand)] group-hover:text-white">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </span>
               </button>
-              <button type="button" data-tab-target="branches" class="group flex w-full items-center justify-between gap-4 border-b border-[var(--line)] py-6 text-left transition hover:pl-2">
+
+              <button type="button" data-tab-target="branches" class="card card-interactive group flex items-center justify-between gap-4 p-6 text-left sm:p-7">
                 <div>
-                  <span class="mono-label">Раздел 03</span>
-                  <span class="mt-1 block text-xl font-extrabold group-hover:text-[var(--brand-ink)]">Филиалы и лицензии</span>
-                  <span class="mt-1 block text-sm text-[var(--muted)]">5 адресов в Омске и районе, реквизиты и оригиналы сканов</span>
+                  <span class="text-xs font-semibold text-[var(--brand-ink)]">Адреса и документы</span>
+                  <span class="mt-1 block text-xl font-bold">Филиалы и лицензии</span>
+                  <span class="mt-1.5 block text-sm text-[var(--muted)]">5 адресов в Омске и районе, контакты, реквизиты и сканы</span>
                 </div>
-                <svg class="h-5 w-5 shrink-0 text-[var(--muted)] transition group-hover:translate-x-1 group-hover:text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--bg)] transition group-hover:bg-[var(--brand)] group-hover:text-white">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </span>
               </button>
             </div>
           </div>
@@ -863,207 +913,205 @@
 
     <!-- ==================== ВКЛАДКА 2: ПРОГРАММЫ И ЦЕНЫ ==================== -->
     <section id="tab-programs" class="tab-panel" data-tab-panel="programs" role="tabpanel" aria-label="Программы и цены" aria-hidden="true">
-      <div class="mx-auto w-full max-w-[1380px] px-4 py-10 sm:px-6 sm:py-12 lg:px-10">
-        <!-- Заголовок -->
-        <div class="flex flex-col gap-4 border-b border-[var(--line)] pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div class="wrap py-10 sm:py-14">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-3xl">
-            <span class="section-index">Программы и цены</span>
-            <h1 data-tab-heading class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Направления обучения</h1>
-            <p class="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">
-              Обучение на категории B (МКПП, АКПП), C, D, CE, A1, а также для трактористов и специалистов по спецтехнике. Занятия проходят очно или дистанционно.
+            <span class="eyebrow">Программы и цены</span>
+            <h1 data-tab-heading class="section-title mt-2">Направления обучения</h1>
+            <p class="mt-3 text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
+              Категории B (МКПП, АКПП), C, D, CE, A1, а также программы для трактористов и специалистов по спецтехнике. Занятия очно или онлайн.
             </p>
           </div>
-          <div class="font-mono text-xs text-[var(--muted)]">
-            <span class="font-semibold text-[var(--brand-ink)]">B/C/D/CE — от 2 999 ₽</span> · 5 филиалов
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <span class="rounded-full bg-[var(--brand-soft)] px-4 py-2 text-[var(--brand-ink)]">B/C/D/CE — от 2 999 ₽</span>
+            <span class="rounded-full bg-[var(--surface)] px-4 py-2 text-[var(--muted)] shadow-sm">5 действующих филиалов</span>
           </div>
         </div>
 
-        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(340px,0.75fr)] lg:items-start">
+        <div class="mt-8 grid gap-7 lg:grid-cols-[minmax(0,1.45fr)_minmax(350px,0.75fr)] lg:items-start">
           <div class="min-w-0">
             <!-- Водительские категории -->
-            <div class="flex items-baseline justify-between border-b border-[var(--line)] pb-3">
-              <h2 class="text-lg font-extrabold tracking-tight sm:text-xl">Водительские категории</h2>
-              <span class="mono-label">5 программ</span>
+            <div class="flex items-baseline justify-between">
+              <h2 class="text-xl font-bold tracking-tight sm:text-2xl">Водительские категории</h2>
+              <span class="text-xs font-medium text-[var(--muted)]">5 программ</span>
             </div>
 
-            <div class="hairline-grid mt-4 grid gap-px sm:grid-cols-2">
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5">
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <article class="card card-interactive flex flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code cat-code-red">B</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill">B</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Категория B</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">МКПП / АКПП</p>
+                      <h3 class="text-lg font-bold">Категория B</h3>
+                      <p class="text-xs text-[var(--muted)]">МКПП и АКПП</p>
                     </div>
                   </div>
-                  <span class="font-mono text-sm font-semibold text-[var(--brand-ink)]">от 2 999 ₽</span>
+                  <span class="text-base font-bold text-[var(--brand-ink)]">от 2 999 ₽</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">Обучение вождению легкового автомобиля. Теория очно или онлайн, практика на учебной машине.</p>
                 <div class="mt-auto pt-5">
-                  <button type="button" data-calc-category="B" class="text-link">Рассчитать заявку <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="B" class="action-link">Рассчитать заявку <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
 
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5">
+              <article class="card card-interactive flex flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code cat-code-red">C</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill">C</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Категория C</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">Грузовой транспорт</p>
+                      <h3 class="text-lg font-bold">Категория C</h3>
+                      <p class="text-xs text-[var(--muted)]">Грузовой транспорт</p>
                     </div>
                   </div>
-                  <span class="font-mono text-sm font-semibold text-[var(--brand-ink)]">от 2 999 ₽</span>
+                  <span class="text-base font-bold text-[var(--brand-ink)]">от 2 999 ₽</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">Программа для водителей грузовых автомобилей. Теория и практика на учебной технике.</p>
                 <div class="mt-auto pt-5">
-                  <button type="button" data-calc-category="C" class="text-link">Рассчитать заявку <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="C" class="action-link">Рассчитать заявку <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
 
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5">
+              <article class="card card-interactive flex flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code cat-code-red">D</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill">D</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Категория D</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">Автобус</p>
+                      <h3 class="text-lg font-bold">Категория D</h3>
+                      <p class="text-xs text-[var(--muted)]">Автобус</p>
                     </div>
                   </div>
-                  <span class="font-mono text-sm font-semibold text-[var(--brand-ink)]">от 2 999 ₽</span>
+                  <span class="text-base font-bold text-[var(--brand-ink)]">от 2 999 ₽</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">Программа для водителей автобусов. Практические занятия на учебном автобусе.</p>
                 <div class="mt-auto pt-5">
-                  <button type="button" data-calc-category="D" class="text-link">Рассчитать заявку <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="D" class="action-link">Рассчитать заявку <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
 
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5">
+              <article class="card card-interactive flex flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code cat-code-red">CE</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill">CE</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Категория CE</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">Грузовик с прицепом</p>
+                      <h3 class="text-lg font-bold">Категория CE</h3>
+                      <p class="text-xs text-[var(--muted)]">Грузовик с прицепом</p>
                     </div>
                   </div>
-                  <span class="font-mono text-sm font-semibold text-[var(--brand-ink)]">от 2 999 ₽</span>
+                  <span class="text-base font-bold text-[var(--brand-ink)]">от 2 999 ₽</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">Обучение на составе с прицепом. Теория и практика на учебной технике.</p>
                 <div class="mt-auto pt-5">
-                  <button type="button" data-calc-category="CE" class="text-link">Рассчитать заявку <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="CE" class="action-link">Рассчитать заявку <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
 
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5 sm:col-span-2">
+              <article class="card card-interactive flex flex-col p-6 sm:col-span-2">
                 <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code">A1</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill cat-pill-soft">A1</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Категория A1</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">Снегоход и квадроцикл</p>
+                      <h3 class="text-lg font-bold">Категория A1</h3>
+                      <p class="text-xs text-[var(--muted)]">Снегоход и квадроцикл</p>
                     </div>
                   </div>
-                  <span class="font-mono text-xs font-medium uppercase text-[var(--muted)]">По запросу</span>
+                  <span class="rounded-full bg-[var(--bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--muted)]">По запросу</span>
                 </div>
                 <p class="mt-3 text-sm leading-relaxed text-[var(--muted)]">Водитель внедорожных мототранспортных средств: снегоход и квадроцикл.</p>
                 <div class="mt-4">
-                  <button type="button" data-calc-category="A1" class="text-link">Уточнить стоимость <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="A1" class="action-link">Уточнить стоимость <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
             </div>
 
             <!-- Трактористы и спецтехника -->
-            <div class="mt-10 flex items-baseline justify-between border-b border-[var(--line)] pb-3">
-              <h2 class="text-lg font-extrabold tracking-tight sm:text-xl">Трактористы и спецтехника</h2>
-              <span class="mono-label">Цена по запросу</span>
+            <div class="mt-10 flex items-baseline justify-between">
+              <h2 class="text-xl font-bold tracking-tight sm:text-2xl">Трактористы и спецтехника</h2>
+              <span class="text-xs font-medium text-[var(--muted)]">Цена по запросу</span>
             </div>
 
-            <div class="hairline-grid mt-4 grid gap-px sm:grid-cols-2">
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5">
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <article class="card card-interactive flex flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code">B</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill cat-pill-soft">B</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Тракторист B</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">До 25,7 кВт</p>
+                      <h3 class="text-lg font-bold">Тракторист B</h3>
+                      <p class="text-xs text-[var(--muted)]">До 25,7 кВт</p>
                     </div>
                   </div>
-                  <span class="font-mono text-[11px] uppercase text-[var(--muted)]">По запросу</span>
+                  <span class="rounded-full bg-[var(--bg)] px-3 py-1 text-xs font-semibold text-[var(--muted)]">По запросу</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">Колёсные и гусеничные трактора до 25,7 кВт; водитель погрузчика фронтального.</p>
                 <div class="mt-auto pt-5">
-                  <button type="button" data-calc-category="B-T" class="text-link">Уточнить <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="B-T" class="action-link">Уточнить <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
 
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5">
+              <article class="card card-interactive flex flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code">C</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill cat-pill-soft">C</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Тракторист C</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">25,7–110,3 кВт</p>
+                      <h3 class="text-lg font-bold">Тракторист C</h3>
+                      <p class="text-xs text-[var(--muted)]">25,7–110,3 кВт</p>
                     </div>
                   </div>
-                  <span class="font-mono text-[11px] uppercase text-[var(--muted)]">По запросу</span>
+                  <span class="rounded-full bg-[var(--bg)] px-3 py-1 text-xs font-semibold text-[var(--muted)]">По запросу</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">Колёсные трактора от 25,7 до 110,3 кВт; машинист экскаватора одноковшового.</p>
                 <div class="mt-auto pt-5">
-                  <button type="button" data-calc-category="C-T" class="text-link">Уточнить <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="C-T" class="action-link">Уточнить <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
 
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5">
+              <article class="card card-interactive flex flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code">D</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill cat-pill-soft">D</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Тракторист D</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">От 110,3 кВт</p>
+                      <h3 class="text-lg font-bold">Тракторист D</h3>
+                      <p class="text-xs text-[var(--muted)]">От 110,3 кВт</p>
                     </div>
                   </div>
-                  <span class="font-mono text-[11px] uppercase text-[var(--muted)]">По запросу</span>
+                  <span class="rounded-full bg-[var(--bg)] px-3 py-1 text-xs font-semibold text-[var(--muted)]">По запросу</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">Колёсные трактора от 110,3 кВт; машинист бульдозера категории E; машинист автогрейдера категорий C, D.</p>
                 <div class="mt-auto pt-5">
-                  <button type="button" data-calc-category="D-T" class="text-link">Уточнить <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="D-T" class="action-link">Уточнить <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
 
-              <article class="hairline-cell hairline-cell-hover flex flex-col p-5">
+              <article class="card card-interactive flex flex-col p-6">
                 <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="cat-code">E</span>
+                  <div class="flex items-center gap-3.5">
+                    <span class="cat-pill cat-pill-soft">E</span>
                     <div>
-                      <h3 class="text-base font-extrabold">Тракторист E</h3>
-                      <p class="font-mono text-[11px] text-[var(--muted)]">Гусеничные трактора</p>
+                      <h3 class="text-lg font-bold">Тракторист E</h3>
+                      <p class="text-xs text-[var(--muted)]">Гусеничные трактора</p>
                     </div>
                   </div>
-                  <span class="font-mono text-[11px] uppercase text-[var(--muted)]">По запросу</span>
+                  <span class="rounded-full bg-[var(--bg)] px-3 py-1 text-xs font-semibold text-[var(--muted)]">По запросу</span>
                 </div>
                 <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">Гусеничные трактора от 25,7 кВт.</p>
                 <div class="mt-auto pt-5">
-                  <button type="button" data-calc-category="E-T" class="text-link">Уточнить <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button type="button" data-calc-category="E-T" class="action-link">Уточнить <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                 </div>
               </article>
             </div>
 
             <!-- Примечание по прайсу -->
-            <div class="mt-6 border-l-2 border-[var(--brand)] bg-[var(--surface)] px-5 py-4 text-sm leading-relaxed text-[var(--muted)]">
-              <strong class="font-bold text-[var(--text)]">Как читать цены:</strong> для B/C/D/CE в прайсе указано «от 2 999 ₽». Для A1, трактористов и спецтехники стоимость уточняется у менеджера. Итоговые условия оплаты подтверждайте при записи.
+            <div class="mt-6 rounded-2xl bg-[var(--surface)] p-5 text-sm leading-relaxed text-[var(--muted)] shadow-sm">
+              <strong class="font-semibold text-[var(--text)]">Как читать цены:</strong> для B/C/D/CE в прайсе указано «от 2 999 ₽». Для A1, трактористов и спецтехники стоимость уточняется у менеджера. Итоговые условия оплаты подтверждайте при записи.
             </div>
           </div>
 
-          <!-- Калькулятор заявки — в стиле аккуратного бланка -->
-          <aside id="calculator" class="panel scroll-mt-24 p-6 lg:sticky lg:top-24">
-            <div class="border-b border-[var(--line)] pb-4">
-              <span class="mono-label">Бланк заявки</span>
-              <h2 class="mt-1.5 text-xl font-extrabold tracking-tight">Рассчитать обучение</h2>
-              <p class="mt-1 text-xs text-[var(--muted)]">Выберите программу, филиал и формат — текст заявки соберётся сам.</p>
-            </div>
+          <!-- Калькулятор заявки -->
+          <aside id="calculator" class="card scroll-mt-24 p-6 sm:p-7 lg:sticky lg:top-24">
+            <span class="eyebrow">Онлайн-подбор</span>
+            <h2 class="mt-1.5 text-2xl font-bold tracking-tight">Рассчитать заявку</h2>
+            <p class="mt-1.5 text-sm text-[var(--muted)]">Выберите программу, филиал и формат — готовое сообщение соберётся автоматически.</p>
 
-            <form id="calc-form" class="mt-5 space-y-4" novalidate>
+            <form id="calc-form" class="mt-6 space-y-4" novalidate>
               <div>
                 <label for="calc-category" class="field-label">Программа</label>
                 <div class="relative">
@@ -1078,7 +1126,7 @@
                     <option value="D-T" data-price="" data-title="Тракторист D (от 110,3 кВт, бульдозер E, автогрейдер C/D)">Тракторист D — от 110,3 кВт</option>
                     <option value="E-T" data-price="" data-title="Тракторист E (гусеничные трактора от 25,7 кВт)">Тракторист E — гусеничные</option>
                   </select>
-                  <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                  <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                 </div>
               </div>
 
@@ -1092,7 +1140,7 @@
                     <option value="Новоомский, ул. Титова, 46А" data-address="Омский район, п. Новоомский, ост. с/х техникум, ул. Титова, 46А">Главный офис — Новоомский, Титова, 46А</option>
                     <option value="Розовка, ул. Парковая, 3" data-address="Омский район, с. Розовка, ул. Парковая, 3">Розовка — ул. Парковая, 3</option>
                   </select>
-                  <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                  <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                 </div>
               </div>
 
@@ -1103,34 +1151,34 @@
                     <option value="Очно">Очно</option>
                     <option value="Дистанционно (онлайн)">Дистанционно (онлайн)</option>
                   </select>
-                  <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                  <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                 </div>
               </div>
 
-              <!-- Итог в стиле спецификации -->
-              <div class="border border-[var(--line)] bg-[var(--bg)] p-4" aria-live="polite">
-                <dl class="space-y-2.5 text-xs">
+              <!-- Итог -->
+              <div class="rounded-2xl bg-[var(--bg)] p-4" aria-live="polite">
+                <dl class="space-y-2.5 text-xs sm:text-sm">
                   <div class="flex items-start justify-between gap-3">
                     <dt class="shrink-0 text-[var(--muted)]">Программа</dt>
-                    <dd id="calc-result-category" class="text-right font-bold">Категория B (МКПП/АКПП)</dd>
+                    <dd id="calc-result-category" class="text-right font-semibold">Категория B (МКПП/АКПП)</dd>
                   </div>
                   <div class="flex items-start justify-between gap-3">
                     <dt class="shrink-0 text-[var(--muted)]">Филиал</dt>
-                    <dd id="calc-result-branch" class="text-right font-bold">г. Омск, ул. Профинтерна, 11</dd>
+                    <dd id="calc-result-branch" class="text-right font-semibold">г. Омск, ул. Профинтерна, 11</dd>
                   </div>
                   <div class="flex items-start justify-between gap-3">
                     <dt class="shrink-0 text-[var(--muted)]">Формат</dt>
-                    <dd id="calc-result-format" class="text-right font-bold">Очно</dd>
+                    <dd id="calc-result-format" class="text-right font-semibold">Очно</dd>
                   </div>
                 </dl>
-                <div class="mt-4 flex items-baseline justify-between gap-3 border-t border-[var(--line)] pt-3">
-                  <span class="mono-label text-[10px]">Ориентир</span>
-                  <span id="calc-result-price" class="font-mono text-lg font-semibold text-[var(--brand-ink)]">от 2 999 ₽</span>
+                <div class="mt-4 flex items-baseline justify-between gap-3 border-t border-[var(--line)] pt-3.5">
+                  <span class="text-xs font-medium text-[var(--muted)]">Стоимость</span>
+                  <span id="calc-result-price" class="text-xl font-bold text-[var(--brand-ink)]">от 2 999 ₽</span>
                 </div>
-                <p id="calc-result-note" class="mt-2 text-[11px] leading-relaxed text-[var(--muted)]">Ориентир по прайсу. Точную стоимость и условия уточните у менеджера.</p>
+                <p id="calc-result-note" class="mt-2 text-xs leading-relaxed text-[var(--muted)]">Ориентир по прайсу. Точную стоимость и условия уточните у менеджера.</p>
               </div>
 
-              <div class="grid gap-2">
+              <div class="grid gap-2.5 pt-1">
                 <a id="calc-whatsapp" href="#" target="_blank" rel="noopener" class="btn btn-primary w-full">
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-message"/></svg>
                   Отправить в WhatsApp
@@ -1139,13 +1187,13 @@
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-send"/></svg>
                   Отправить в Telegram
                 </a>
-                <button id="calc-copy" type="button" class="btn btn-outline w-full">
+                <button id="calc-copy" type="button" class="btn btn-soft w-full">
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-copy"/></svg>
-                  Скопировать текст заявки
+                  Скопировать заявку
                 </button>
               </div>
 
-              <p class="text-[11px] leading-relaxed text-[var(--muted)]">Откроется чат с готовым сообщением. Если мессенджер не запустился — скопируйте текст и отправьте на <span class="font-mono">8-904-589-76-29</span>.</p>
+              <p class="text-xs leading-relaxed text-[var(--muted)]">Если мессенджер не открылся — скопируйте заявку и отправьте на номер 8-904-589-76-29.</p>
             </form>
           </aside>
         </div>
@@ -1154,111 +1202,108 @@
 
     <!-- ==================== ВКЛАДКА 3: АВТОПАРК И АВТОДРОМ ==================== -->
     <section id="tab-fleet" class="tab-panel" data-tab-panel="fleet" role="tabpanel" aria-label="Автопарк и автодром" aria-hidden="true">
-      <div class="mx-auto w-full max-w-[1380px] px-4 py-10 sm:px-6 sm:py-12 lg:px-10">
-        <div class="max-w-3xl border-b border-[var(--line)] pb-8">
-          <span class="section-index">Автопарк и автодром</span>
-          <h1 data-tab-heading class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Учебная техника и площадка</h1>
-          <p class="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">
+      <div class="wrap py-10 sm:py-14">
+        <div class="max-w-3xl">
+          <span class="eyebrow">Автопарк и автодром</span>
+          <h1 data-tab-heading class="section-title mt-2">Учебная техника и площадка</h1>
+          <p class="mt-3 text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
             Надёжный автопарк и собственный большой автодром — база для практических занятий по категориям B, C, D, CE и A1.
           </p>
         </div>
 
-        <!-- Галерея техники без плашек поверх фотографий -->
-        <div class="hairline-grid mt-8 grid gap-px sm:grid-cols-2 xl:grid-cols-4">
-          <article class="fleet-card hairline-cell flex flex-col">
-            <div class="aspect-[4/3] overflow-hidden bg-[var(--surface-alt)]">
+        <!-- Галерея техники -->
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 lg:gap-6">
+          <article class="fleet-card card card-interactive flex flex-col overflow-hidden">
+            <div class="aspect-[16/11] overflow-hidden bg-[var(--surface-soft)]">
               <img src="photos/car-hyundai.png" alt="Учебный легковой автомобиль категории B" class="fleet-img h-full w-full object-cover" width="627" height="405" loading="lazy">
             </div>
-            <div class="flex flex-1 flex-col p-5">
-              <span class="mono-label text-[var(--brand-ink)]">Категория B</span>
-              <h2 class="mt-1.5 text-lg font-extrabold">Легковой автомобиль</h2>
+            <div class="flex flex-1 flex-col p-6">
+              <span class="text-xs font-semibold text-[var(--brand-ink)]">Категория B</span>
+              <h2 class="mt-1 text-lg font-bold">Легковой автомобиль</h2>
               <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Практика для категории B. Обучение на механической (МКПП) и автоматической (АКПП) коробках.</p>
             </div>
           </article>
 
-          <article class="fleet-card hairline-cell flex flex-col">
-            <div class="aspect-[4/3] overflow-hidden bg-[var(--surface-alt)]">
+          <article class="fleet-card card card-interactive flex flex-col overflow-hidden">
+            <div class="aspect-[16/11] overflow-hidden bg-[var(--surface-soft)]">
               <img src="photos/truck.png" alt="Учебный грузовой автомобиль категорий C и CE" class="fleet-img h-full w-full object-cover" width="627" height="402" loading="lazy">
             </div>
-            <div class="flex flex-1 flex-col p-5">
-              <span class="mono-label text-[var(--brand-ink)]">Категории C и CE</span>
-              <h2 class="mt-1.5 text-lg font-extrabold">Грузовой автомобиль</h2>
+            <div class="flex flex-1 flex-col p-6">
+              <span class="text-xs font-semibold text-[var(--brand-ink)]">Категории C и CE</span>
+              <h2 class="mt-1 text-lg font-bold">Грузовой автомобиль</h2>
               <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Практика для категорий C и CE, включая маневрирование на составе с прицепом.</p>
             </div>
           </article>
 
-          <article class="fleet-card hairline-cell flex flex-col">
-            <div class="aspect-[4/3] overflow-hidden bg-[var(--surface-alt)]">
+          <article class="fleet-card card card-interactive flex flex-col overflow-hidden">
+            <div class="aspect-[16/11] overflow-hidden bg-[var(--surface-soft)]">
               <img src="photos/minibus.png" alt="Учебный автобус категории D" class="fleet-img h-full w-full object-cover" width="626" height="405" loading="lazy">
             </div>
-            <div class="flex flex-1 flex-col p-5">
-              <span class="mono-label text-[var(--brand-ink)]">Категория D</span>
-              <h2 class="mt-1.5 text-lg font-extrabold">Автобус</h2>
+            <div class="flex flex-1 flex-col p-6">
+              <span class="text-xs font-semibold text-[var(--brand-ink)]">Категория D</span>
+              <h2 class="mt-1 text-lg font-bold">Автобус</h2>
               <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Практические занятия для категории D на учебном автобусе.</p>
             </div>
           </article>
 
-          <article class="fleet-card hairline-cell flex flex-col">
-            <div class="aspect-[4/3] overflow-hidden bg-[var(--surface-alt)]">
+          <article class="fleet-card card card-interactive flex flex-col overflow-hidden">
+            <div class="aspect-[16/11] overflow-hidden bg-[var(--surface-soft)]">
               <img src="photos/atv.png" alt="Квадроцикл для обучения категории A1" class="fleet-img h-full w-full object-cover" width="626" height="402" loading="lazy">
             </div>
-            <div class="flex flex-1 flex-col p-5">
-              <span class="mono-label text-[var(--brand-ink)]">Категория A1</span>
-              <h2 class="mt-1.5 text-lg font-extrabold">Квадроцикл</h2>
+            <div class="flex flex-1 flex-col p-6">
+              <span class="text-xs font-semibold text-[var(--brand-ink)]">Категория A1</span>
+              <h2 class="mt-1 text-lg font-bold">Квадроцикл</h2>
               <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Техника для направления A1: внедорожные мототранспортные средства (снегоход и квадроцикл).</p>
             </div>
           </article>
         </div>
 
         <!-- Автодром -->
-        <div class="panel mt-10 overflow-hidden">
+        <div class="card mt-8 overflow-hidden">
           <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
-            <div class="flex flex-col p-6 sm:p-10">
-              <span class="section-index">Собственная площадка</span>
-              <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">Собственный большой автодром</h2>
-              <p class="mt-4 text-[15px] leading-relaxed text-[var(--muted)]">
+            <div class="flex flex-col p-7 sm:p-10">
+              <span class="eyebrow">Собственная площадка</span>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Собственный большой автодром</h2>
+              <p class="mt-4 text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
                 У «Клаксона» собственный большой автодром и учебная техника под каждую категорию. Теоретический курс можно проходить в классе или дистанционно.
               </p>
 
-              <ul class="mt-6 grid gap-y-3 gap-x-6 border-y border-[var(--line)] py-5 text-sm font-semibold sm:grid-cols-2">
-                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 bg-[var(--brand)]"></span>Практика на учебной технике</li>
-                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 bg-[var(--brand)]"></span>Опытные инструкторы</li>
-                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 bg-[var(--brand)]"></span>Индивидуальный подход</li>
-                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 bg-[var(--brand)]"></span>Теория очно или онлайн</li>
+              <ul class="mt-6 grid gap-3 text-sm font-medium sm:grid-cols-2">
+                <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-check"/></svg>Практика на учебной технике</li>
+                <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-check"/></svg>Опытные инструкторы</li>
+                <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-check"/></svg>Индивидуальный подход</li>
+                <li class="flex items-center gap-2.5"><svg class="h-4 w-4 shrink-0 text-[var(--brand-ink)]" aria-hidden="true"><use href="#i-check"/></svg>Теория очно или онлайн</li>
               </ul>
 
-              <p class="mt-4 text-xs text-[var(--muted)]">Точный адрес площадки и расписание практических занятий уточняйте по телефону.</p>
+              <p class="mt-5 text-xs text-[var(--muted)]">Точный адрес площадки и расписание практических занятий уточняйте по телефону.</p>
 
-              <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div class="mt-7 flex flex-col gap-3 sm:flex-row">
                 <button type="button" data-tab-target="programs" class="btn btn-primary w-full sm:w-auto">Записаться на практику</button>
-                <a href="tel:+73812636161" class="btn btn-outline w-full sm:w-auto">
+                <a href="tel:+73812636161" class="btn btn-soft w-full sm:w-auto">
                   <svg class="h-4 w-4" aria-hidden="true"><use href="#i-phone"/></svg>
                   (3812) 63-61-61
                 </a>
               </div>
             </div>
 
-            <div class="min-h-[260px] border-t border-[var(--line)] bg-[var(--surface-alt)] lg:border-l lg:border-t-0">
+            <div class="min-h-[260px] bg-[var(--surface-soft)]">
               <img src="photos/truck.png" alt="Учебная техника автошколы «Клаксон»" class="h-full w-full object-cover" width="627" height="402" loading="lazy">
             </div>
           </div>
         </div>
 
-        <!-- Три принципа формата -->
-        <div class="mt-10 grid gap-8 md:grid-cols-3">
-          <article class="border-t border-[var(--line-strong)] pt-5">
-            <span class="mono-label">Формат 01</span>
-            <h3 class="mt-2 text-lg font-extrabold">Теория</h3>
+        <!-- Три принципа -->
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+          <article class="card p-6 sm:p-7">
+            <h3 class="text-lg font-bold">Теория</h3>
             <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Занятия проходят как в очной форме в классах, так и дистанционно (онлайн).</p>
           </article>
-          <article class="border-t border-[var(--line-strong)] pt-5">
-            <span class="mono-label">Формат 02</span>
-            <h3 class="mt-2 text-lg font-extrabold">Практика</h3>
+          <article class="card p-6 sm:p-7">
+            <h3 class="text-lg font-bold">Практика</h3>
             <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Надёжный автопарк и большой собственный автодром автошколы.</p>
           </article>
-          <article class="border-t border-[var(--line-strong)] pt-5">
-            <span class="mono-label">Формат 03</span>
-            <h3 class="mt-2 text-lg font-extrabold">Подход</h3>
+          <article class="card p-6 sm:p-7">
+            <h3 class="text-lg font-bold">Подход</h3>
             <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Индивидуальный подход к каждому курсанту и сопровождение до экзамена.</p>
           </article>
         </div>
@@ -1267,188 +1312,171 @@
 
     <!-- ==================== ВКЛАДКА 4: ФИЛИАЛЫ И ЛИЦЕНЗИИ ==================== -->
     <section id="tab-branches" class="tab-panel" data-tab-panel="branches" role="tabpanel" aria-label="Филиалы и лицензии" aria-hidden="true">
-      <div class="mx-auto w-full max-w-[1380px] px-4 py-10 sm:px-6 sm:py-12 lg:px-10">
-        <div class="flex flex-col gap-4 border-b border-[var(--line)] pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div class="wrap py-10 sm:py-14">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-3xl">
-            <span class="section-index">Филиалы и лицензии</span>
-            <h1 data-tab-heading class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">5 действующих филиалов</h1>
-            <p class="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">
-              Омск и Омский район. В любом отделении можно проконсультироваться и оформить договор. График работы уточняйте по телефону.
+            <span class="eyebrow">Адреса и контакты</span>
+            <h1 data-tab-heading class="section-title mt-2">5 действующих филиалов</h1>
+            <p class="mt-3 text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
+              Омск и Омский район. В любом отделении можно проконсультироваться и записаться. График работы уточняйте по телефону.
             </p>
           </div>
-          <span class="font-mono text-xs font-semibold text-[var(--green)]">● Все 5 филиалов работают</span>
+          <span class="inline-flex w-fit items-center gap-2 rounded-full bg-[var(--green-soft)] px-4 py-2 text-xs font-semibold text-[var(--green)]">
+            <span class="h-2 w-2 rounded-full bg-current"></span>Все 5 филиалов работают
+          </span>
         </div>
 
         <!-- 5 филиалов -->
-        <div class="hairline-grid mt-8 grid gap-px md:grid-cols-2 xl:grid-cols-3">
+        <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           <!-- 01 -->
-          <article class="hairline-cell flex h-full flex-col p-6">
-            <div class="flex items-center justify-between">
-              <span class="mono-label">Филиал 01</span>
-              <span class="font-mono text-[11px] text-[var(--muted)]">г. Омск</span>
-            </div>
-            <h2 class="mt-3 text-xl font-extrabold">ул. Профинтерна, 11</h2>
+          <article class="card card-interactive flex h-full flex-col p-6 sm:p-7">
+            <span class="text-xs font-medium text-[var(--muted)]">г. Омск · Филиал</span>
+            <h2 class="mt-2 text-xl font-bold">ул. Профинтерна, 11</h2>
             <p class="mt-2 text-xs text-[var(--muted)]">Режим работы: уточняйте по телефону</p>
-            <div class="mt-5 space-y-1.5 font-mono text-sm font-semibold">
+            <div class="mt-5 space-y-1.5 text-[15px] font-bold">
               <a href="tel:+79045897629" class="block hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
               <a href="tel:+73812636161" class="block hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
             </div>
-            <div class="mt-auto flex gap-2 pt-6">
+            <div class="mt-auto flex gap-2.5 pt-6">
               <a href="tel:+79045897629" class="btn btn-dark btn-sm flex-1">Позвонить</a>
-              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D1%83%20%D0%BD%D0%B0%20%D0%9F%D1%80%D0%BE%D1%84%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B0%2C%2011." target="_blank" rel="noopener" class="btn btn-outline btn-sm flex-1">WhatsApp</a>
+              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D1%83%20%D0%BD%D0%B0%20%D0%9F%D1%80%D0%BE%D1%84%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B0%2C%2011." target="_blank" rel="noopener" class="btn btn-soft btn-sm flex-1">WhatsApp</a>
             </div>
           </article>
 
           <!-- 02 -->
-          <article class="hairline-cell flex h-full flex-col p-6">
-            <div class="flex items-center justify-between">
-              <span class="mono-label">Филиал 02</span>
-              <span class="font-mono text-[11px] text-[var(--muted)]">г. Омск</span>
-            </div>
-            <h2 class="mt-3 text-xl font-extrabold">ул. Мельничная, 128</h2>
+          <article class="card card-interactive flex h-full flex-col p-6 sm:p-7">
+            <span class="text-xs font-medium text-[var(--muted)]">г. Омск · Филиал</span>
+            <h2 class="mt-2 text-xl font-bold">ул. Мельничная, 128</h2>
             <p class="mt-2 text-xs text-[var(--muted)]">Режим работы: уточняйте по телефону</p>
-            <div class="mt-5 space-y-1.5 font-mono text-sm font-semibold">
+            <div class="mt-5 space-y-1.5 text-[15px] font-bold">
               <a href="tel:+79045897629" class="block hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
               <a href="tel:+73812636161" class="block hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
             </div>
-            <div class="mt-auto flex gap-2 pt-6">
+            <div class="mt-auto flex gap-2.5 pt-6">
               <a href="tel:+79045897629" class="btn btn-dark btn-sm flex-1">Позвонить</a>
-              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D1%83%20%D0%BD%D0%B0%20%D0%9C%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%87%D0%BD%D0%BE%D0%B9%2C%20128." target="_blank" rel="noopener" class="btn btn-outline btn-sm flex-1">WhatsApp</a>
+              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D1%83%20%D0%BD%D0%B0%20%D0%9C%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%87%D0%BD%D0%BE%D0%B9%2C%20128." target="_blank" rel="noopener" class="btn btn-soft btn-sm flex-1">WhatsApp</a>
             </div>
           </article>
 
           <!-- 03 -->
-          <article class="hairline-cell flex h-full flex-col p-6">
-            <div class="flex items-center justify-between">
-              <span class="mono-label">Филиал 03</span>
-              <span class="font-mono text-[11px] text-[var(--muted)]">с. Троицкое</span>
-            </div>
-            <h2 class="mt-3 text-xl font-extrabold">Яснополянский пр., 3</h2>
-            <p class="mt-1 text-xs font-medium text-[var(--muted)]">Омский район, с. Троицкое, мкр Ясная Поляна</p>
+          <article class="card card-interactive flex h-full flex-col p-6 sm:p-7">
+            <span class="text-xs font-medium text-[var(--muted)]">с. Троицкое · Филиал</span>
+            <h2 class="mt-2 text-xl font-bold">Яснополянский пр., 3</h2>
+            <p class="mt-1 text-xs text-[var(--muted)]">Омский район, с. Троицкое, мкр Ясная Поляна</p>
             <p class="mt-2 text-xs text-[var(--muted)]">Режим работы: уточняйте по телефону</p>
-            <div class="mt-5 space-y-1.5 font-mono text-sm font-semibold">
+            <div class="mt-5 space-y-1.5 text-[15px] font-bold">
               <a href="tel:+79045897629" class="block hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
               <a href="tel:+73812636161" class="block hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
             </div>
-            <div class="mt-auto flex gap-2 pt-6">
+            <div class="mt-auto flex gap-2.5 pt-6">
               <a href="tel:+79045897629" class="btn btn-dark btn-sm flex-1">Позвонить</a>
-              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D1%83%20%D0%B2%20%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%BE%D0%BC." target="_blank" rel="noopener" class="btn btn-outline btn-sm flex-1">WhatsApp</a>
+              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D1%83%20%D0%B2%20%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%BE%D0%BC." target="_blank" rel="noopener" class="btn btn-soft btn-sm flex-1">WhatsApp</a>
             </div>
           </article>
 
           <!-- 04 Главный офис -->
-          <article class="hairline-cell flex h-full flex-col p-6">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--brand-ink)]">Главный офис</span>
-              <span class="font-mono text-[11px] text-[var(--muted)]">п. Новоомский</span>
-            </div>
-            <h2 class="mt-3 text-xl font-extrabold">ул. Титова, 46А</h2>
-            <p class="mt-1 text-xs font-medium text-[var(--muted)]">Омский район, п. Новоомский, ост. с/х техникум</p>
+          <article class="card card-interactive flex h-full flex-col p-6 sm:p-7">
+            <span class="text-xs font-semibold text-[var(--brand-ink)]">Главный офис · п. Новоомский</span>
+            <h2 class="mt-2 text-xl font-bold">ул. Титова, 46А</h2>
+            <p class="mt-1 text-xs text-[var(--muted)]">Омский район, п. Новоомский, ост. с/х техникум</p>
             <p class="mt-2 text-xs text-[var(--muted)]">Режим работы: уточняйте по телефону</p>
-            <div class="mt-5 space-y-1.5 font-mono text-sm font-semibold">
+            <div class="mt-5 space-y-1.5 text-[15px] font-bold">
               <a href="tel:+73812636161" class="block hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
               <a href="tel:+79045897629" class="block hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
             </div>
-            <div class="mt-auto flex gap-2 pt-6">
+            <div class="mt-auto flex gap-2.5 pt-6">
               <a href="tel:+73812636161" class="btn btn-primary btn-sm flex-1">Позвонить</a>
-              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BE%D1%84%D0%B8%D1%81%D1%83%20%D0%B2%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%BE%D0%BC%D1%81%D0%BA%D0%BE%D0%BC." target="_blank" rel="noopener" class="btn btn-outline btn-sm flex-1">WhatsApp</a>
+              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BE%D1%84%D0%B8%D1%81%D1%83%20%D0%B2%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%BE%D0%BC%D1%81%D0%BA%D0%BE%D0%BC." target="_blank" rel="noopener" class="btn btn-soft btn-sm flex-1">WhatsApp</a>
             </div>
           </article>
 
           <!-- 05 Розовка -->
-          <article class="hairline-cell flex h-full flex-col p-6 md:col-span-2 xl:col-span-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--green)]">Филиал 05 · Действующий</span>
-              <span class="font-mono text-[11px] text-[var(--muted)]">Омский район, с. Розовка</span>
-            </div>
-            <h2 class="mt-3 text-xl font-extrabold">ул. Парковая, 3</h2>
-            <p class="mt-1 text-xs font-semibold text-[var(--green)]">Филиал открыт и полноценно работает.</p>
-            <p class="mt-2 text-xs text-[var(--muted)]">Режим работы: уточняйте по телефону</p>
-            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 font-mono text-sm font-semibold">
+          <article class="card card-interactive flex h-full flex-col p-6 sm:p-7 md:col-span-2 xl:col-span-2">
+            <span class="text-xs font-semibold text-[var(--green)]">Действующий филиал · с. Розовка</span>
+            <h2 class="mt-2 text-xl font-bold">ул. Парковая, 3</h2>
+            <p class="mt-1 text-sm font-medium text-[var(--green)]">Филиал открыт и полноценно работает.</p>
+            <p class="mt-2 text-xs text-[var(--muted)]">Омский район, с. Розовка · Режим работы: уточняйте по телефону</p>
+            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 text-[15px] font-bold">
               <a href="tel:+79045897629" class="hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
               <a href="tel:+73812636161" class="hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
             </div>
-            <div class="mt-auto flex flex-col gap-2 pt-6 sm:flex-row">
+            <div class="mt-auto flex flex-col gap-2.5 pt-6 sm:flex-row">
               <a href="tel:+79045897629" class="btn btn-dark btn-sm sm:w-auto">Позвонить</a>
-              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D1%83%20%D0%B2%20%D0%A0%D0%BE%D0%B7%D0%BE%D0%B2%D0%BA%D0%B5." target="_blank" rel="noopener" class="btn btn-outline btn-sm sm:w-auto">Написать в WhatsApp</a>
+              <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D1%83%20%D0%B2%20%D0%A0%D0%BE%D0%B7%D0%BE%D0%B2%D0%BA%D0%B5." target="_blank" rel="noopener" class="btn btn-soft btn-sm sm:w-auto">Написать в WhatsApp</a>
             </div>
           </article>
         </div>
 
         <!-- Лицензия и реквизиты -->
         <section class="mt-14">
-          <div class="flex flex-col gap-2 border-b border-[var(--line)] pb-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span class="section-index">Документы</span>
-              <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">Лицензия и юридические реквизиты</h2>
-            </div>
-            <span class="mono-label">3 скана в оригинале</span>
+          <div class="max-w-2xl">
+            <span class="eyebrow">Официальные документы</span>
+            <h2 class="section-title mt-2">Лицензия и реквизиты</h2>
+            <p class="mt-2 text-sm text-[var(--muted)] sm:text-base">Нажмите на любой скан, чтобы открыть документ на весь экран.</p>
           </div>
 
-          <div class="mt-8 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-            <!-- Реквизиты табличным списком -->
-            <article class="panel p-6">
-              <h3 class="text-lg font-extrabold tracking-tight">ЧПОУ «УЦ «Клаксон»</h3>
-              <dl class="mt-4 divide-y divide-[var(--line)] text-sm">
-                <div class="grid gap-1 py-3 sm:grid-cols-[150px_1fr]">
-                  <dt class="mono-label self-center text-[11px]">Лицензия</dt>
-                  <dd class="font-bold">№ 23-П от 28.06.2018 <span class="font-normal text-[var(--muted)]">(действует бессрочно)</span></dd>
+          <div class="mt-7 grid gap-7 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+            <!-- Реквизиты -->
+            <article class="card p-6 sm:p-8">
+              <h3 class="text-xl font-bold tracking-tight">ЧПОУ «УЦ «Клаксон»</h3>
+              <dl class="mt-5 divide-y divide-[var(--line)] text-sm">
+                <div class="grid gap-1 py-3.5 sm:grid-cols-[150px_1fr]">
+                  <dt class="text-[var(--muted)]">Лицензия</dt>
+                  <dd class="font-semibold">№ 23-П от 28.06.2018 <span class="font-normal text-[var(--muted)]">(бессрочно)</span></dd>
                 </div>
-                <div class="grid gap-1 py-3 sm:grid-cols-[150px_1fr]">
-                  <dt class="mono-label self-center text-[11px]">ОГРН</dt>
-                  <dd class="font-mono font-semibold">1105500000022</dd>
+                <div class="grid gap-1 py-3.5 sm:grid-cols-[150px_1fr]">
+                  <dt class="text-[var(--muted)]">ОГРН</dt>
+                  <dd class="font-semibold">1105500000022</dd>
                 </div>
-                <div class="grid gap-1 py-3 sm:grid-cols-[150px_1fr]">
-                  <dt class="mono-label self-center text-[11px]">ИНН</dt>
-                  <dd class="font-mono font-semibold">5528029984</dd>
+                <div class="grid gap-1 py-3.5 sm:grid-cols-[150px_1fr]">
+                  <dt class="text-[var(--muted)]">ИНН</dt>
+                  <dd class="font-semibold">5528029984</dd>
                 </div>
-                <div class="grid gap-1 py-3 sm:grid-cols-[150px_1fr]">
-                  <dt class="mono-label self-center text-[11px]">Деятельность</dt>
-                  <dd class="font-bold">ДПО и профессиональное обучение</dd>
+                <div class="grid gap-1 py-3.5 sm:grid-cols-[150px_1fr]">
+                  <dt class="text-[var(--muted)]">Деятельность</dt>
+                  <dd class="font-semibold">ДПО и профессиональное обучение</dd>
                 </div>
-                <div class="grid gap-1 pt-3 sm:grid-cols-[150px_1fr]">
-                  <dt class="mono-label text-[11px]">Юр. адрес</dt>
+                <div class="grid gap-1 pt-3.5 sm:grid-cols-[150px_1fr]">
+                  <dt class="text-[var(--muted)]">Юр. адрес</dt>
                   <dd class="font-semibold leading-relaxed">644501, Омская область, Омский район, пос. Новоомский, ул. Верхняя, д. 17</dd>
                 </div>
               </dl>
-              <p class="mt-5 border-t border-[var(--line)] pt-3 text-[11px] text-[var(--muted)]">Сведения приведены по сканам лицензии автошколы.</p>
+              <p class="mt-5 text-xs text-[var(--muted)]">Сведения приведены по сканам лицензии автошколы.</p>
             </article>
 
             <!-- Сканы лицензий -->
             <div>
-              <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold">Сканы документов</h3>
-                <span class="mono-label text-[10px]">Нажмите для увеличения</span>
-              </div>
-              <div class="license-grid mt-3.5">
+              <div class="license-grid">
                 <button type="button" class="license-card" data-license-index="0" aria-label="Открыть скан лицензии № 23-П">
                   <span class="license-thumb">
                     <img src="license/preview-1.jpg" alt="Превью лицензии № 23-П" width="520" height="724" loading="lazy">
                     <span class="license-zoom"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-zoom"/></svg></span>
                   </span>
-                  <span class="mt-2.5 block">
-                    <span class="block text-xs font-extrabold">Лицензия № 23-П</span>
-                    <span class="mt-0.5 block font-mono text-[10px] text-[var(--muted)]">Стр. 1</span>
+                  <span class="mt-3 block px-1">
+                    <span class="block text-sm font-bold">Лицензия № 23-П</span>
+                    <span class="mt-0.5 block text-xs text-[var(--muted)]">Открыть скан</span>
                   </span>
                 </button>
+
                 <button type="button" class="license-card" data-license-index="1" aria-label="Открыть скан приложения к лицензии">
                   <span class="license-thumb">
                     <img src="license/preview-2.jpg" alt="Превью приложения к лицензии" width="520" height="732" loading="lazy">
                     <span class="license-zoom"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-zoom"/></svg></span>
                   </span>
-                  <span class="mt-2.5 block">
-                    <span class="block text-xs font-extrabold">Приложение</span>
-                    <span class="mt-0.5 block font-mono text-[10px] text-[var(--muted)]">Стр. 2</span>
+                  <span class="mt-3 block px-1">
+                    <span class="block text-sm font-bold">Приложение</span>
+                    <span class="mt-0.5 block text-xs text-[var(--muted)]">Открыть скан</span>
                   </span>
                 </button>
+
                 <button type="button" class="license-card" data-license-index="2" aria-label="Открыть скан сведений о лицензии">
                   <span class="license-thumb">
                     <img src="license/preview-3.jpg" alt="Превью сведений о лицензии" width="520" height="749" loading="lazy">
                     <span class="license-zoom"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-zoom"/></svg></span>
                   </span>
-                  <span class="mt-2.5 block">
-                    <span class="block text-xs font-extrabold">Сведения</span>
-                    <span class="mt-0.5 block font-mono text-[10px] text-[var(--muted)]">Стр. 3</span>
+                  <span class="mt-3 block px-1">
+                    <span class="block text-sm font-bold">Сведения</span>
+                    <span class="mt-0.5 block text-xs text-[var(--muted)]">Открыть скан</span>
                   </span>
                 </button>
               </div>
@@ -1461,10 +1489,10 @@
 
   <!-- Футер -->
   <footer class="border-t border-[var(--line)] bg-[var(--surface)]">
-    <div class="mx-auto w-full max-w-[1380px] px-4 py-12 sm:px-6 lg:px-10">
+    <div class="wrap py-12 sm:py-14">
       <div class="grid gap-10 md:grid-cols-2 xl:grid-cols-[1.35fr_0.75fr_0.95fr_0.95fr]">
         <div>
-          <span class="logo-box">
+          <span class="logo-capsule">
             <img src="logo.jpg" alt="Логотип автошколы «Клаксон»" width="725" height="108">
           </span>
           <p class="mt-4 max-w-sm text-sm leading-relaxed text-[var(--muted)]">
@@ -1473,8 +1501,8 @@
         </div>
 
         <div>
-          <h3 class="mono-label">Разделы</h3>
-          <nav class="mt-4 flex flex-col items-start gap-2.5 text-sm font-bold" aria-label="Разделы сайта в футере">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Разделы</h3>
+          <nav class="mt-4 flex flex-col items-start gap-2.5 text-sm font-semibold" aria-label="Разделы сайта в футере">
             <button type="button" class="hover:text-[var(--brand-ink)]" data-tab-target="home">Главная</button>
             <button type="button" class="hover:text-[var(--brand-ink)]" data-tab-target="programs">Программы и цены</button>
             <button type="button" class="hover:text-[var(--brand-ink)]" data-tab-target="fleet">Автопарк и автодром</button>
@@ -1483,38 +1511,32 @@
         </div>
 
         <div>
-          <h3 class="mono-label">Телефоны</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Телефоны</h3>
           <div class="mt-4 space-y-3">
             <div>
-              <span class="block text-[11px] text-[var(--muted)]">Справочная</span>
-              <a href="tel:+73812636161" class="font-mono text-sm font-semibold hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
+              <span class="block text-xs text-[var(--muted)]">Справочная</span>
+              <a href="tel:+73812636161" class="text-sm font-bold hover:text-[var(--brand-ink)]">(3812) 63-61-61</a>
             </div>
             <div>
-              <span class="block text-[11px] text-[var(--muted)]">Мобильный</span>
-              <a href="tel:+79045897629" class="font-mono text-sm font-semibold hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
+              <span class="block text-xs text-[var(--muted)]">Мобильный</span>
+              <a href="tel:+79045897629" class="text-sm font-bold hover:text-[var(--brand-ink)]">8-904-589-76-29</a>
             </div>
             <p class="text-xs text-[var(--muted)]">График работы уточняйте по телефону</p>
           </div>
         </div>
 
         <div>
-          <h3 class="mono-label">Мессенджеры</h3>
-          <div class="mt-4 flex flex-col gap-2">
-            <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B5%20%C2%AB%D0%9A%D0%BB%D0%B0%D0%BA%D1%81%D0%BE%D0%BD%C2%BB." target="_blank" rel="noopener" class="flex items-center justify-between border border-[var(--line)] px-3.5 py-2.5 text-xs font-bold transition hover:border-[var(--text)]">
-              <span>WhatsApp</span><svg class="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-            <a href="https://t.me/+79045897629" target="_blank" rel="noopener" class="flex items-center justify-between border border-[var(--line)] px-3.5 py-2.5 text-xs font-bold transition hover:border-[var(--text)]">
-              <span>Telegram</span><svg class="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-            <a href="viber://chat?number=%2B79045897629" class="flex items-center justify-between border border-[var(--line)] px-3.5 py-2.5 text-xs font-bold transition hover:border-[var(--text)]">
-              <span>Viber</span><svg class="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Мессенджеры</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a href="https://wa.me/79045897629?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B5%20%C2%AB%D0%9A%D0%BB%D0%B0%D0%BA%D1%81%D0%BE%D0%BD%C2%BB." target="_blank" rel="noopener" class="btn btn-soft btn-sm">WhatsApp</a>
+            <a href="https://t.me/+79045897629" target="_blank" rel="noopener" class="btn btn-soft btn-sm">Telegram</a>
+            <a href="viber://chat?number=%2B79045897629" class="btn btn-soft btn-sm">Viber</a>
           </div>
-          <p class="mt-3 font-mono text-[10px] text-[var(--muted)]">По номеру 8-904-589-76-29</p>
+          <p class="mt-3 text-xs text-[var(--muted)]">По номеру 8-904-589-76-29</p>
         </div>
       </div>
 
-      <div class="mt-10 flex flex-col gap-2 border-t border-[var(--line)] pt-6 font-mono text-[11px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+      <div class="mt-10 flex flex-col gap-2 border-t border-[var(--line)] pt-6 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 Автошкола «КЛАКСОН»</p>
         <p>Лицензия № 23-П от 28.06.2018 · ОГРН 1105500000022 · ИНН 5528029984</p>
       </div>
@@ -1525,31 +1547,31 @@
   <div id="license-lightbox" class="lightbox" aria-hidden="true">
     <button type="button" class="lightbox-backdrop" data-close-lightbox aria-label="Закрыть просмотр лицензии" tabindex="-1"></button>
     <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-      <div class="flex items-start justify-between gap-3 border-b border-[#2E2D29] pb-3">
+      <div class="flex items-center justify-between gap-3 pb-3">
         <div class="min-w-0">
-          <p class="font-mono text-[10px] uppercase tracking-wider text-neutral-400">Документ</p>
-          <h2 id="lightbox-title" class="mt-0.5 truncate text-sm font-bold text-neutral-100 sm:text-base">Лицензия № 23-П</h2>
+          <p class="text-xs text-neutral-400">Документ</p>
+          <h2 id="lightbox-title" class="truncate text-base font-bold text-white">Лицензия № 23-П</h2>
         </div>
-        <button id="lightbox-close" type="button" class="grid h-9 w-9 shrink-0 place-items-center border border-[#353430] text-neutral-200 transition hover:bg-white/10" aria-label="Закрыть просмотр">
+        <button id="lightbox-close" type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20" aria-label="Закрыть просмотр">
           <svg class="h-4 w-4" aria-hidden="true"><use href="#i-x"/></svg>
         </button>
       </div>
 
-      <div class="mt-3 bg-black/50 p-2">
+      <div class="overflow-hidden rounded-2xl bg-black/50 p-2">
         <img id="lightbox-image" alt="" class="mx-auto max-h-[62vh] w-auto max-w-full object-contain sm:max-h-[70vh]">
       </div>
 
-      <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p id="lightbox-caption" class="text-xs text-neutral-400"></p>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="lightbox-prev" type="button" class="grid h-9 w-9 place-items-center border border-[#353430] text-neutral-200 transition hover:bg-white/10" aria-label="Предыдущий документ">
+          <button id="lightbox-prev" type="button" class="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20" aria-label="Предыдущий документ">
             <svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-left"/></svg>
           </button>
-          <span id="lightbox-counter" class="min-w-[3rem] text-center font-mono text-xs text-neutral-400">1 / 3</span>
-          <button id="lightbox-next" type="button" class="grid h-9 w-9 place-items-center border border-[#353430] text-neutral-200 transition hover:bg-white/10" aria-label="Следующий документ">
+          <span id="lightbox-counter" class="min-w-[3rem] text-center text-xs font-medium text-neutral-300">1 / 3</span>
+          <button id="lightbox-next" type="button" class="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20" aria-label="Следующий документ">
             <svg class="h-4 w-4" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>
-          <a id="lightbox-open" href="#" target="_blank" rel="noopener" class="inline-flex h-9 items-center gap-1.5 border border-[#353430] px-3 font-mono text-xs text-neutral-200 transition hover:bg-white/10">
+          <a id="lightbox-open" href="#" target="_blank" rel="noopener" class="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/10 px-4 text-xs font-semibold text-white transition hover:bg-white/20">
             Оригинал
             <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
@@ -1578,7 +1600,7 @@
         if (label) label.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
       });
       const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111110' : '#F6F5F1');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B0C0E' : '#F5F5F7');
     }
 
     function toggleTheme() {
@@ -1728,6 +1750,7 @@
           textarea.setAttribute('readonly', '');
           textarea.style.position = 'fixed';
           textarea.style.left = '-9999px';
+          textarea.style.top = '0';
           document.body.appendChild(textarea);
           textarea.select();
           const copied = document.execCommand('copy');
